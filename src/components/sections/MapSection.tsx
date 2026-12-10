@@ -31,7 +31,7 @@ export default function MapSection() {
                 </div>
                 <div>
                   <h4 className="font-bold text-lg text-royal-blue">Address</h4>
-                  <p className="text-rich-black/60 text-sm font-poppins">{cafeData.address}</p>
+                  <p className="text-rich-black/60 text-sm font-poppins break-words">{cafeData.address}</p>
                   <p className="text-luxury-gold text-xs font-medium mt-1">Landmark: {cafeData.landmark}</p>
                 </div>
               </div>
@@ -61,6 +61,7 @@ export default function MapSection() {
 
           <div className="flex-1 w-full aspect-square md:aspect-video lg:aspect-square bg-cream rounded-[40px] overflow-hidden relative border border-luxury-gold/10 shadow-2xl">
             <iframe
+              title="Map showing 129 Whiskk Avenue, Chhatrapati Sambhajinagar"
               src={iframeUrl}
               width="100%"
               height="100%"

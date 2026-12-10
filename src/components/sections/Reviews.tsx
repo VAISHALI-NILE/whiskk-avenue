@@ -51,7 +51,7 @@ export default function Reviews() {
             {duplicatedReviews.map((review, index) => (
               <div
                 key={`${review.name}-${index}`}
-                className="bg-white/80 backdrop-blur-md p-10 rounded-[40px] border border-white shadow-[0_20px_50px_rgba(0,0,0,0.03)] flex flex-col justify-between min-w-[380px] max-w-[380px] relative group hover:border-luxury-gold/20 transition-colors duration-500"
+                className="bg-white/80 backdrop-blur-md rounded-[40px] border border-white shadow-[0_20px_50px_rgba(0,0,0,0.03)] flex flex-col justify-between min-w-[300px] max-w-[300px] p-8 md:p-10 md:min-w-[380px] md:max-w-[380px] relative group hover:border-luxury-gold/20 transition-colors duration-500"
               >
                 <div className="absolute top-8 right-8 text-luxury-gold/10 group-hover:text-luxury-gold/20 transition-colors">
                   <Quote className="w-12 h-12" />
@@ -64,7 +64,7 @@ export default function Reviews() {
                     ))}
                   </div>
                   <p className="text-rich-black/80 font-poppins text-base leading-relaxed italic mb-10 whitespace-normal">
-                    "{review.review}"
+                    &ldquo;{review.review}&rdquo;
                   </p>
                 </div>
 
@@ -82,8 +82,8 @@ export default function Reviews() {
           </motion.div>
           
           {/* Gradient Overlays for smooth edges */}
-          <div className="absolute inset-y-0 left-0 w-48 bg-gradient-to-r from-cream via-cream/80 to-transparent z-20 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-48 bg-gradient-to-l from-cream via-cream/80 to-transparent z-20 pointer-events-none" />
+          <div className="absolute inset-y-0 left-0 w-12 md:w-48 bg-gradient-to-r from-cream via-cream/80 to-transparent z-20 pointer-events-none" />
+          <div className="absolute inset-y-0 right-0 w-12 md:w-48 bg-gradient-to-l from-cream via-cream/80 to-transparent z-20 pointer-events-none" />
         </div>
       </div>
     </section>

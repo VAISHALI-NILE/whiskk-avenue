@@ -2,8 +2,25 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+
+// Small deterministic PRNG: keeps the "random" bean scatter stable between
+// the server render and hydration (Math.random() caused a mismatch).
+function seededRandom(seed: number) {
+  return () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+}
+
+const rand = seededRandom(129);
+const BEANS = [...Array(14)].map(() => ({
+  x: (rand() - 0.5) * 1100,
+  y: (rand() - 0.5) * 800,
+  size: rand() * 20 + 16,
+  duration: rand() * 6 + 6,
+}));
 
 export default function LuxuryCoffeeHero() {
   const [progress, setProgress] = useState(0);
@@ -49,18 +66,11 @@ export default function LuxuryCoffeeHero() {
   const donut = { x: -430 * progress, y: 30 * progress, scale: progress, opacity: progress };
   const pancake = { x: 430 * progress, y: 30 * progress, scale: progress, opacity: progress };
 
-  // RANDOM BEANS
-  const beans = useMemo(() => {
-    return [...Array(14)].map(() => ({
-      x: (Math.random() - 0.5) * 1100,
-      y: (Math.random() - 0.5) * 800,
-      size: Math.random() * 20 + 16,
-      duration: Math.random() * 6 + 6,
-    }));
-  }, []);
+  // RANDOM BEANS (seeded so server and client render identical markup)
+  const beans = BEANS;
 
   return (
-    <div className="relative bg-cream">
+    <div className="relative bg-cream overflow-x-clip">
       <section className="relative h-[280vh] -mt-10 pt-30 pb-0">
         <div className="sticky top-0 h-[screen ]overflow-hidden bg-cream flex flex-col items-center justify-center">
           

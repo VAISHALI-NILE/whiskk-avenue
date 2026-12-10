@@ -21,6 +21,7 @@ export default function About() {
                 src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1000&auto=format&fit=crop"
                 alt="129 Whiskk Avenue Atmosphere"
                 fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover transition-transform duration-1000 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-royal-blue/30 to-transparent" />

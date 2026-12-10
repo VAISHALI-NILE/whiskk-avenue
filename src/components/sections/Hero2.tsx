@@ -2,8 +2,25 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+
+// Small deterministic PRNG: keeps the "random" bean scatter stable between
+// the server render and hydration (Math.random() caused a mismatch).
+function seededRandom(seed: number) {
+  return () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+}
+
+const rand = seededRandom(129);
+const BEANS = [...Array(14)].map(() => ({
+  x: (rand() - 0.5) * 1100,
+  y: (rand() - 0.5) * 800,
+  size: rand() * 20 + 16,
+  duration: rand() * 6 + 6,
+}));
 
 export default function LuxuryCoffeeHero() {
   const [progress, setProgress] = useState(0);
@@ -37,30 +54,93 @@ export default function LuxuryCoffeeHero() {
     };
   }, [progress]);
 
+  // TOUCH SUPPORT (phones/tablets): the wheel handler above never fires on
+  // touch screens, so the same lock-and-animate behaviour is driven by swipes.
+  // It only engages while the page is at the very top, so users are never
+  // trapped mid-page.
+  const progressRef = useRef(progress);
+  useEffect(() => {
+    progressRef.current = progress;
+  }, [progress]);
+
+  useEffect(() => {
+    let lastY: number | null = null;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      lastY = e.touches[0]?.clientY ?? null;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      const y = e.touches[0]?.clientY;
+      if (y === undefined || lastY === null) return;
+      const delta = lastY - y; // > 0 means swiping up (scrolling down)
+      lastY = y;
+
+      if (window.scrollY > 2) return;
+
+      const current = progressRef.current;
+      if ((current < 1 && delta > 0) || (current > 0 && delta < 0)) {
+        e.preventDefault();
+        const next = Math.max(0, Math.min(current + delta * 0.0025, 1));
+        progressRef.current = next;
+        setProgress(next);
+      }
+    };
+
+    const handleTouchEnd = () => {
+      lastY = null;
+    };
+
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: false });
+    window.addEventListener("touchend", handleTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", handleTouchEnd, { passive: true });
+
+    return () => {
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("touchend", handleTouchEnd);
+      window.removeEventListener("touchcancel", handleTouchEnd);
+    };
+  }, []);
+
+  // On screens narrower than 1024px the desktop burst distances push the food
+  // off-screen, so the spread is scaled to the viewport (horizontal below
+  // 1024px, vertical on phones so food stays clear of the tagline).
+  // Desktop keeps 1 on both axes.
+  const [spread, setSpread] = useState(1);
+  const [spreadY, setSpreadY] = useState(1);
+  useEffect(() => {
+    const update = () => {
+      const w = window.innerWidth;
+      setSpread(w < 1024 ? w / 1100 : 1);
+      setSpreadY(w < 768 ? Math.min(0.7, window.innerHeight / 1000) : 1);
+    };
+    const id = requestAnimationFrame(update);
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   // CUP ANIMATION
   const cupRotate = progress * 360;
   const cupScale = 1 + progress * 0.15;
 
   // FOOD EMERGING FROM CUP
-  const cupcake = { x: -320 * progress, y: -220 * progress, scale: progress, opacity: progress };
-  const croissant = { x: 320 * progress, y: -220 * progress, scale: progress, opacity: progress };
-  const waffle = { x: -260 * progress, y: 240 * progress, scale: progress, opacity: progress };
-  const cheesecake = { x: 300 * progress, y: 240 * progress, scale: progress, opacity: progress };
-  const donut = { x: -430 * progress, y: 30 * progress, scale: progress, opacity: progress };
-  const pancake = { x: 430 * progress, y: 30 * progress, scale: progress, opacity: progress };
+  const cupcake = { x: -320 * spread * progress, y: -220 * spreadY * progress, scale: progress, opacity: progress };
+  const croissant = { x: 320 * spread * progress, y: -220 * spreadY * progress, scale: progress, opacity: progress };
+  const waffle = { x: -260 * spread * progress, y: 240 * spreadY * progress, scale: progress, opacity: progress };
+  const cheesecake = { x: 300 * spread * progress, y: 240 * spreadY * progress, scale: progress, opacity: progress };
+  const donut = { x: -430 * spread * progress, y: 30 * spreadY * progress, scale: progress, opacity: progress };
+  const pancake = { x: 430 * spread * progress, y: 30 * spreadY * progress, scale: progress, opacity: progress };
 
-  // RANDOM BEANS
-  const beans = useMemo(() => {
-    return [...Array(14)].map(() => ({
-      x: (Math.random() - 0.5) * 1100,
-      y: (Math.random() - 0.5) * 800,
-      size: Math.random() * 20 + 16,
-      duration: Math.random() * 6 + 6,
-    }));
-  }, []);
+  // RANDOM BEANS (seeded so server and client render identical markup)
+  const beans = BEANS;
 
   return (
-    <div className="relative bg-cream">
+    <div className="relative bg-cream overflow-x-clip">
       <section className="relative h-[280vh] -mt-10 pt-30 pb-0">
         <div className="sticky top-0 h-[screen ]overflow-hidden bg-cream flex flex-col items-center justify-center">
           
@@ -111,7 +191,7 @@ export default function LuxuryCoffeeHero() {
 
               {/* BEANS */}
               {beans.map((bean, i) => (
-                <motion.div key={i} style={{ x: bean.x * progress, y: bean.y * progress, scale: progress, opacity: progress }} animate={{ rotate: [0, 360] }} transition={{ duration: bean.duration, repeat: Infinity, ease: "linear" }} className="absolute z-30">
+                <motion.div key={i} style={{ x: bean.x * spread * progress, y: bean.y * spreadY * progress, scale: progress, opacity: progress }} animate={{ rotate: [0, 360] }} transition={{ duration: bean.duration, repeat: Infinity, ease: "linear" }} className="absolute z-30">
                   <Image src="/bean.png" alt="" width={bean.size} height={bean.size} className="object-contain" />
                 </motion.div>
               ))}

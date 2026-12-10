@@ -63,7 +63,7 @@ export default function Reservation() {
               Make a <span className="italic text-luxury-gold">Reservation</span>
             </h2>
             <p className="text-white/70 text-base mb-12 font-poppins max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Whether it's a coffee date, a celebration, or a late-night hangout, we ensure your experience at 129 Whiskk Avenue is exceptional.
+              Whether it&apos;s a coffee date, a celebration, or a late-night hangout, we ensure your experience at 129 Whiskk Avenue is exceptional.
             </p>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 text-left mb-12">
@@ -176,7 +176,8 @@ export default function Reservation() {
         rel="noopener noreferrer"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
-        className="fixed bottom-8 right-8 z-[1000] w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-2xl text-white cursor-pointer"
+        aria-label="Chat with us on WhatsApp"
+        className="fixed bottom-5 right-5 md:bottom-8 md:right-8 z-[1000] w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-2xl text-white cursor-pointer"
       >
         <MessageCircle className="w-7 h-7 fill-current" />
       </motion.a>

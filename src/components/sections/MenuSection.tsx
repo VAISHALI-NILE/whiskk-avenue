@@ -35,6 +35,7 @@ export default function MenuSection() {
           {menuCategories.map((category) => (
             <button
               key={category.name}
+              type="button"
               onClick={() => setActiveCategory(category.name)}
               className={`relative px-4 py-2 text-xs md:text-sm font-bold uppercase tracking-widest transition-all duration-300 ${
                 activeCategory === category.name 
@@ -67,11 +68,11 @@ export default function MenuSection() {
               {filteredItems.map((item) => (
                 <div key={item.name} className="group cursor-default">
                   <div className="flex justify-between items-baseline mb-2">
-                    <h4 className="text-lg font-bold group-hover:text-luxury-gold transition-colors duration-300 font-playfair">
+                    <h4 className="text-lg font-bold group-hover:text-luxury-gold transition-colors duration-300 font-playfair min-w-0">
                       {item.name}
                     </h4>
                     <div className="flex-1 border-b border-dotted border-rich-black/10 mx-4 h-0" />
-                    <span className="font-bold text-royal-blue text-sm">{item.price}</span>
+                    <span className="font-bold text-royal-blue text-sm shrink-0">{item.price}</span>
                   </div>
                   <p className="text-[12px] text-rich-black/50 font-poppins italic">
                     {item.description}
@@ -87,7 +88,7 @@ export default function MenuSection() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            className="bg-cream p-10 rounded-2xl flex flex-col justify-between min-h-[300px] border border-luxury-gold/10"
+            className="bg-cream p-10 md:p-6 lg:p-10 rounded-2xl flex flex-col justify-between min-h-[300px] border border-luxury-gold/10"
           >
             <div>
               <h4 className="text-xl font-playfair font-bold text-royal-blue mb-4 uppercase tracking-tighter">Brewing Guide</h4>
@@ -95,7 +96,7 @@ export default function MenuSection() {
                 Master the art of the perfect pour. Our guides help you recreate the 129 Whiskk experience at home.
               </p>
             </div>
-            <button className="text-royal-blue text-xs font-bold border-b border-royal-blue w-fit pb-1 hover:text-luxury-gold hover:border-luxury-gold transition-all">
+            <button type="button" className="text-royal-blue text-xs font-bold border-b border-royal-blue w-fit pb-1 hover:text-luxury-gold hover:border-luxury-gold transition-all">
               READ MORE →
             </button>
           </motion.div>
@@ -104,7 +105,7 @@ export default function MenuSection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-royal-blue p-10 rounded-2xl flex flex-col justify-between min-h-[300px] text-white"
+            className="bg-royal-blue p-10 md:p-6 lg:p-10 rounded-2xl flex flex-col justify-between min-h-[300px] text-white"
           >
             <div>
               <h4 className="text-xl font-playfair font-bold text-luxury-gold mb-4 uppercase tracking-tighter">Artisan Roast</h4>
@@ -112,7 +113,7 @@ export default function MenuSection() {
                 Every bean is roasted in small batches to preserve its unique character and complex aroma profile.
               </p>
             </div>
-            <button className="text-luxury-gold text-xs font-bold border-b border-luxury-gold w-fit pb-1 hover:text-white hover:border-white transition-all">
+            <button type="button" className="text-luxury-gold text-xs font-bold border-b border-luxury-gold w-fit pb-1 hover:text-white hover:border-white transition-all">
               EXPLORE BEANS →
             </button>
           </motion.div>
@@ -125,8 +126,9 @@ export default function MenuSection() {
           >
             <Image 
               src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1000&auto=format&fit=crop" 
-              alt="Brewing" 
-              fill 
+              alt="Coffee being brewed at 129 Whiskk Avenue" 
+              fill
+              sizes="(min-width: 768px) 33vw, 100vw" 
               className="object-cover"
             />
             <div className="absolute inset-0 bg-black/40 flex items-center justify-center">

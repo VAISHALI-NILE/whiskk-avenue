@@ -16,7 +16,7 @@ export default function SignatureDishes() {
             whileInView={{ opacity: 1 }}
             className="text-luxury-gold font-medium uppercase tracking-[0.3em] text-[10px] mb-4 block"
           >
-            Chef's Recommendations
+            Chef&apos;s Recommendations
           </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -42,14 +42,15 @@ export default function SignatureDishes() {
                   src={dish.image}
                   alt={dish.name}
                   fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500" />
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
-                  <h3 className="font-playfair font-bold text-lg text-royal-blue group-hover:text-luxury-gold transition-colors">{dish.name}</h3>
-                  <span className="text-luxury-gold font-bold text-sm">{dish.price}</span>
+                  <h3 className="font-playfair font-bold text-lg text-royal-blue group-hover:text-luxury-gold transition-colors min-w-0">{dish.name}</h3>
+                  <span className="text-luxury-gold font-bold text-sm shrink-0 ml-3">{dish.price}</span>
                 </div>
                 <p className="text-[12px] text-rich-black/50 font-poppins line-clamp-2 italic">
                   {dish.description}

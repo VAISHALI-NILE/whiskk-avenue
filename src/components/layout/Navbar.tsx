@@ -35,7 +35,7 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/" aria-label="129 Whiskk Avenue home" className="flex items-center gap-2 shrink-0">
           <div className="w-10 h-10 bg-royal-blue rounded-full flex items-center justify-center">
              <span className="text-luxury-gold font-playfair font-bold text-xl">W</span>
           </div>
@@ -48,7 +48,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-5 lg:gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -61,8 +61,8 @@ export default function Navbar() {
         </div>
 
         {/* Actions */}
-        <div className="hidden md:flex items-center gap-4">
-          <button className="p-2 hover:bg-muted rounded-full transition-colors">
+        <div className="hidden md:flex items-center gap-3 lg:gap-4">
+          <button type="button" aria-label="Shopping bag" className="p-2 hover:bg-muted rounded-full transition-colors">
             <ShoppingBag className="w-5 h-5 text-rich-black" />
           </button>
           <Button asChild className="bg-royal-blue hover:bg-royal-blue/90 text-white rounded-full px-6">
@@ -72,6 +72,9 @@ export default function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button
+          type="button"
+          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMobileMenuOpen}
           className="md:hidden p-2 text-rich-black"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >

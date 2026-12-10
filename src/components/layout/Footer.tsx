@@ -23,13 +23,13 @@ export default function Footer() {
               Luxury modern café in Chhatrapati Sambhajinagar. Experience handcrafted perfection.
             </p>
             <div className="flex items-center gap-4">
-              <Link href={cafeData.instagram} target="_blank" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-luxury-gold hover:text-royal-blue transition-all duration-300">
+              <Link href={cafeData.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-luxury-gold hover:text-royal-blue transition-all duration-300">
                 <Instagram className="w-4 h-4" />
               </Link>
-              <Link href="#" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-luxury-gold hover:text-royal-blue transition-all duration-300">
+              <Link href="#" aria-label="LinkedIn" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-luxury-gold hover:text-royal-blue transition-all duration-300">
                 <Linkedin className="w-4 h-4" />
               </Link>
-              <Link href="#" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-luxury-gold hover:text-royal-blue transition-all duration-300">
+              <Link href="#" aria-label="YouTube" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-luxury-gold hover:text-royal-blue transition-all duration-300">
                 <Youtube className="w-4 h-4" />
               </Link>
             </div>
@@ -64,7 +64,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-4">
                 <Mail className="w-5 h-5 text-luxury-gold shrink-0" />
-                <span>hello@whisk.org.in</span>
+                <span className="break-all">hello@whisk.org.in</span>
               </li>
             </ul>
           </div>
@@ -79,9 +79,10 @@ export default function Footer() {
               <input 
                 type="email" 
                 placeholder="Your email" 
-                className="bg-white/5 border border-white/10 rounded-lg px-4 py-3 w-full text-sm focus:outline-none focus:border-luxury-gold transition-colors"
+                aria-label="Email address for newsletter"
+                className="min-w-0 bg-white/5 border border-white/10 rounded-lg px-4 py-3 w-full text-sm focus:outline-none focus:border-luxury-gold transition-colors"
               />
-              <button className="bg-luxury-gold text-royal-blue px-4 py-3 rounded-lg font-bold text-sm hover:bg-white transition-colors">
+              <button type="button" className="shrink-0 bg-luxury-gold text-royal-blue px-4 py-3 rounded-lg font-bold text-sm hover:bg-white transition-colors">
                 Join
               </button>
             </div>
@@ -99,7 +100,7 @@ export default function Footer() {
       </div>
       
       {/* Footer background text */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 pointer-events-none opacity-[0.015]">
+      <div aria-hidden="true" className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 pointer-events-none opacity-[0.015]">
         <h2 className="text-[25vw] font-playfair font-bold text-white whitespace-nowrap">WHISKK</h2>
       </div>
     </footer>

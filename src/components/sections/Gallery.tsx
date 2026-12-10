@@ -30,13 +30,13 @@ export default function Gallery() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 grid-rows-2 gap-4 h-[400px] md:h-[600px]">
+        <div className="grid grid-cols-2 md:grid-cols-4 grid-rows-4 md:grid-rows-2 gap-4 h-[640px] sm:h-[800px] md:h-[600px]">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             className="col-span-2 row-span-2 relative rounded-3xl overflow-hidden group"
           >
-            <Image src={galleryImages[0]} alt="Cafe" fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Image src={galleryImages[0]} alt="Café ambience at 129 Whiskk Avenue" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
           </motion.div>
           
@@ -45,7 +45,7 @@ export default function Gallery() {
             whileInView={{ opacity: 1, x: 0 }}
             className="relative rounded-3xl overflow-hidden group"
           >
-            <Image src={galleryImages[1]} alt="Coffee" fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Image src={galleryImages[1]} alt="Freshly brewed coffee" fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </motion.div>
           
           <motion.div
@@ -53,7 +53,7 @@ export default function Gallery() {
             whileInView={{ opacity: 1, x: 0 }}
             className="relative rounded-3xl overflow-hidden group"
           >
-            <Image src={galleryImages[2]} alt="Interior" fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Image src={galleryImages[2]} alt="Café interior at 129 Whiskk Avenue" fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </motion.div>
           
           <motion.div
@@ -61,7 +61,7 @@ export default function Gallery() {
             whileInView={{ opacity: 1, y: 0 }}
             className="col-span-2 relative rounded-3xl overflow-hidden group"
           >
-            <Image src={galleryImages[3]} alt="Dessert" fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Image src={galleryImages[3]} alt="129 Whiskk Avenue interior and ambience" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </motion.div>
         </div>
       </div>
